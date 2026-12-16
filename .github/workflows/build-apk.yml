@@ -26,7 +26,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install system dependencies
+      - name: Install dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
@@ -37,13 +37,11 @@ jobs:
           python -m pip install buildozer "cython<3"
 
       - name: Build APK
-        working-directory: tunebox-apk
         run: buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Tunebox-Android-APK
-          path: tunebox-apk/bin/*.apk
+          path: bin/*.apk
           if-no-files-found: error
-          
